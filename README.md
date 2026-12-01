@@ -9,6 +9,10 @@ npm install capacitor-second-display
 npx cap sync
 ```
 
+## Permissions
+
+No overlay permission is needed. The plugin shows the content as a `Presentation` created from the visible Activity, so the app does not need `SYSTEM_ALERT_WINDOW` and the user does not need to enable "Display over other apps".
+
 ## API
 
 <docgen-index>

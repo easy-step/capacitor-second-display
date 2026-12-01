@@ -3,10 +3,8 @@ package com.plorea.pos.plugins;
 import android.app.Presentation;
 import android.content.Context;
 import android.hardware.display.DisplayManager;
-import android.os.Build;
 import android.view.Display;
 import android.os.Bundle;
-import android.view.WindowManager;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -58,12 +56,6 @@ public class SecondDisplayPlugin extends Plugin {
                     }
 
                     mPresentation = new DifferentDisplay(context, targetDisplay, url);
-
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                        mPresentation.getWindow().setType(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY);
-                    } else {
-                        mPresentation.getWindow().setType(WindowManager.LayoutParams.TYPE_SYSTEM_ALERT);
-                    }
 
                     mPresentation.show();
                     call.resolve();
